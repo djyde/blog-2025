@@ -21,11 +21,12 @@ const {
   ogType = 'website',
 } = Astro.props;
 const fullTitle = getFullTitle(title);
+const isHome = Astro.url.pathname === '/';
 
 ---
 
 <!doctype html>
-<html lang={slateConfig.lang} data-theme="light">
+<html lang={slateConfig.lang} data-theme="light" class:list={{ 'motion-safe:scroll-smooth': !isHome }}>
   <head>
     <HeadMeta title={fullTitle} description={description} image={image} ogType={ogType} />
     <slot name="json-ld">
@@ -36,7 +37,7 @@ const fullTitle = getFullTitle(title);
     )}
   </head>
   <body class="bg-olive-2 text-olive-12">
-    <div class="mx-auto flex min-h-dvh max-w-3xl flex-col px-6 pb-6">
+    <div class="mx-auto flex min-h-dvh max-w-3xl flex-col px-5 pb-6 sm:px-6">
       <slot name="header">
         <Header />
       </slot>

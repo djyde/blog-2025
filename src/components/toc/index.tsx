@@ -65,8 +65,7 @@ function Toc(props: TocProps) {
             return (
               <li key={item.slug} className="relative">
                 {isActive && (
-                  // 灯光橙 + 锈红错位，延续 riso 套色偏移
-                  <span className="absolute -left-px top-1.5 h-[calc(100%-0.75rem)] w-[3px] bg-lamp shadow-[1.5px_1px_0_var(--color-rust)]" />
+                  <span className="absolute top-1.5 left-0 h-[calc(100%-0.75rem)] w-0.5 bg-olive-12" />
                 )}
                 <a
                   href={`#${item.slug}`}

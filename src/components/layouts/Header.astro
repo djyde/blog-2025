@@ -1,23 +1,14 @@
 ---
 import slateConfig from '~@/slate.config';
 
-const links = [
-  // 手机上首页往下就是文章列表，省掉这个入口避免导航换行
-  { label: 'Writing', href: '/#writing', hideOnMobile: true },
-  { label: 'About', href: '/#about' },
-  ...(slateConfig.navigations ?? []).map(({ label, href }) => ({ label, href })),
-];
+const home = Astro.url.pathname === '/' ? '' : '/';
 ---
 
-<header class="flex items-center justify-between gap-4 py-6">
-  <a href="/" class="shrink-0 whitespace-nowrap font-medium">Randy Lu</a>
-  <nav class="flex gap-3.5 whitespace-nowrap text-sm text-olive-11 sm:gap-5">
-    {
-      links.map((link) => (
-        <a href={link.href} class:list={['hover:text-olive-12', 'hideOnMobile' in link && 'hidden sm:inline']}>
-          {link.label}
-        </a>
-      ))
-    }
+<header class="flex items-center justify-between gap-2 pt-6 pb-4 sm:pt-12 sm:pb-6">
+  <a href="/" class="text-xl font-semibold tracking-tight whitespace-nowrap sm:text-2xl">Randy Lu</a>
+  <nav aria-label="主导航" class="flex gap-3 text-sm whitespace-nowrap text-olive-11 sm:gap-6 [&_a]:py-2 [&_a:hover]:text-olive-12">
+    <a href={`${home}#writing`}>文章</a>
+    {home && <a href="/#about" class="hidden sm:inline">关于</a>}
+    {slateConfig.navigations?.map(({ label, href }) => <a href={href}>{label}</a>)}
   </nav>
 </header>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import dayjs from 'dayjs';
+
+const entries = await getCollection('post', ({ data }) => import.meta.env.DEV || !data.draft);
+const posts = entries
+  .sort((a, b) => (b.data.pubDate?.getTime() ?? 0) - (a.data.pubDate?.getTime() ?? 0))
+  .map(({ id, data }) => ({
+    url: `/blog/${id}`,
+    title: data.title,
+    date: data.pubDate && dayjs(data.pubDate).format('YYYY-MM-DD'),
+  }));
+const years = Map.groupBy(posts, post => post.date?.slice(0, 4) ?? '草稿');
+---
+
+<section id="writing" aria-labelledby="archive-title">
+  <h2 id="archive-title" class="border-b border-olive-6 py-3 text-xl font-semibold">文章</h2>
+  {Array.from(years, ([year, articles]) => (
+    <section class="border-b border-olive-6 py-4 sm:grid sm:grid-cols-[6rem_1fr] sm:py-5">
+      <h3 class="py-2 text-lg leading-7 font-semibold tabular-nums">{year}</h3>
+      <ul>
+        {articles.map(post => (
+          <li>
+            <a href={post.url} class="group flex items-baseline justify-between gap-4 py-2 leading-7">
+              <span class="text-balance underline-offset-4 group-hover:underline group-focus-visible:underline">{post.title}</span>
+              {post.date && <time datetime={post.date} class="shrink-0 text-sm text-olive-10 tabular-nums">{post.date.slice(5).replace('-', '.')}</time>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</section>
